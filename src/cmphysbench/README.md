@@ -165,7 +165,7 @@ Links: [adapter PR](https://github.com/harbor-index/adapters/pull/45), [dataset 
 
 ## Authors & Contributions
 
-This adapter is developed and maintained by [dreiw2580](https://github.com/dreiw2580).
+This adapter is developed and maintained by [Chuwei Wang](mailto:chuweiw@caltech.edu) ([dreiw2580](https://github.com/dreiw2580)).
 
 **Issues and Contributions:**
 - Submit issues and pull requests to [harbor-index/adapters](https://github.com/harbor-index/adapters).
