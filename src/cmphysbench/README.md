@@ -90,7 +90,7 @@ cd src/cmphysbench
 uv run cmphysbench --output-dir ../../datasets/cmphysbench
 ```
 
-Flags: `--output-dir`, `--limit N`, `--overwrite`, `--task-ids` (e.g. `--task-ids 7 cmphysbench-12`), `--data-file`, `--seed-repo-dir`.
+Flags: `--output-dir`, `--limit N`, `--overwrite`, `--split full|parity` (`parity` generates only the 10-task parity subset), `--task-ids` (e.g. `--task-ids 7 cmphysbench-12`), `--data-file`, `--seed-repo-dir`.
 
 ## Comparison with Original Benchmark (Parity)
 
