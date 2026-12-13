@@ -136,7 +136,7 @@ cd src/phybench && uv run phybench --output-dir ../../datasets/phybench && cd ..
 CODEX_AUTH_JSON_PATH=~/.codex/auth.json harbor run -c src/phybench/phybench_parity_codex.yaml   # run twice (2 runs)
 ```
 
-Links: [adapter PR](https://github.com/harbor-index/adapters/pull/44), [dataset PR](https://github.com/laude-institute/harbor-datasets/pull/361), [parity artifacts](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/TODO).
+Links: [adapter PR](https://github.com/harbor-index/adapters/pull/44), [dataset PR](https://github.com/laude-institute/harbor-datasets/pull/361), [parity artifacts](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/356).
 
 ## Notes & Caveats
 
