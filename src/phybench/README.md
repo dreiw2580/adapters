@@ -99,6 +99,7 @@ Flags:
 - `--output-dir`: where tasks are written (default `datasets/phybench` at the repository root)
 - `--limit N`: only the first N tasks, sorted by source id
 - `--overwrite`: replace existing task directories
+- `--split full|parity`: `parity` generates only the 10-task parity subset (default `full`)
 - `--task-ids`: only these tasks, e.g. `--task-ids 495 phybench-25`
 - `--data-file`, `--eed-dir`: use local copies instead of downloading
 
