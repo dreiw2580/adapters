@@ -98,10 +98,10 @@ Upstream's harness (`evaluation.py`) runs a local vLLM model with the system pro
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
-| codex@0.172.0 | gpt-5.6-luna | SEED score | 2 | 10 of 96 (10%) | 55.00 ± 5.00 | 55.05 ± 4.95 |
-| codex@0.172.0 | gpt-5.6-luna | Accuracy (%) | 2 | 10 of 96 (10%) | 55.00 ± 5.00 | 55.00 ± 5.00 |
+| codex@0.172.0 | gpt-5.6-luna | SEED score | 3 | 10 of 96 (10%) | 60.04 ± 5.81 | 56.70 ± 3.30 |
+| codex@0.172.0 | gpt-5.6-luna | Accuracy (%) | 3 | 10 of 96 (10%) | 60.00 ± 5.77 | 56.67 ± 3.33 |
 
-> **Parity setup note.** No parity API key from the organizers was available, so this parity run used the contributor's ChatGPT subscription login for Codex on both sides, and only a 10-task subset with 2 runs per side. With a ChatGPT login Codex accepts only ChatGPT-plan models, so the model is `gpt-5.6-luna` (no dated snapshot ID is selectable with a ChatGPT login). Subset: `cmphysbench-20`, `cmphysbench-22`, `cmphysbench-34`, `cmphysbench-45`, `cmphysbench-69`, `cmphysbench-7`, `cmphysbench-76`, `cmphysbench-80`, `cmphysbench-83`, `cmphysbench-86`. Per-run scores: original [50.0, 60.0], Harbor [60.0, 50.11] (SEED score). With a parity API key, the same configs run the full set and more runs: drop `task_names` from the yaml and `--task-ids` from the runner.
+> **Parity setup note.** No parity API key from the organizers was available, so this parity run used the contributor's ChatGPT subscription login for Codex on both sides, and only a 10-task subset with 3 runs per side. With a ChatGPT login Codex accepts only ChatGPT-plan models, so the model is `gpt-5.6-luna` (no dated snapshot ID is selectable with a ChatGPT login). Subset: `cmphysbench-20`, `cmphysbench-22`, `cmphysbench-34`, `cmphysbench-45`, `cmphysbench-69`, `cmphysbench-7`, `cmphysbench-76`, `cmphysbench-80`, `cmphysbench-83`, `cmphysbench-86`. Per-run scores: original [50.0, 60.0, 70.11], Harbor [60.0, 50.11, 60.0] (SEED score). With a parity API key, the same configs run the full set and more runs: drop `task_names` from the yaml and `--task-ids` from the runner.
 
 Values are mean ± sample SEM over runs; raw run scores are in `parity_experiment.json`. Oracle: 96/96 tasks at reward 1.0, 0 exceptions (Harbor 0.27.0, Docker).
 
@@ -111,7 +111,7 @@ Reproduce the original side (in the fork):
 cd harbor_parity
 docker build -f Dockerfile.agent --build-arg CODEX_VERSION=0.172.0 -t cmphysbench-codex:0.172.0 .
 TASKS="cmphysbench-20 cmphysbench-22 cmphysbench-34 cmphysbench-45 cmphysbench-69 cmphysbench-7 cmphysbench-76 cmphysbench-80 cmphysbench-83 cmphysbench-86"
-for r in sub-run1 sub-run2; do
+for r in sub-run1 sub-run2 sub-run3; do
   python3 run_codex_original.py --model gpt-5.6-luna --codex-version 0.172.0 --run-name $r \
     --task-ids $TASKS --workers 5 --codex-auth-json ~/.codex/auth.json
 done
@@ -122,7 +122,7 @@ Reproduce the Harbor side:
 
 ```bash
 cd src/cmphysbench && uv run cmphysbench --output-dir ../../datasets/cmphysbench && cd ../..
-CODEX_AUTH_JSON_PATH=~/.codex/auth.json harbor run -c src/cmphysbench/cmphysbench_parity_codex.yaml   # run twice (2 runs)
+CODEX_AUTH_JSON_PATH=~/.codex/auth.json harbor run -c src/cmphysbench/cmphysbench_parity_codex.yaml   # run three times (3 runs)
 ```
 
 Links: [adapter PR](https://github.com/harbor-index/adapters/pull/45), [dataset PR](https://github.com/laude-institute/harbor-datasets/pull/362), [parity artifacts](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/357).
