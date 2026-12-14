@@ -109,10 +109,10 @@ PHYBench does not ship an inference harness: the paper queries each model once w
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
-| codex@0.172.0 | gpt-5.6-luna | EED score | 2 | 10 of 100 (10%) | 19.55 ± 0.34 | 18.30 ± 3.40 |
-| codex@0.172.0 | gpt-5.6-luna | Accuracy (%) | 2 | 10 of 100 (10%) | 10.00 ± 0.00 | 10.00 ± 0.00 |
+| codex@0.172.0 | gpt-5.6-luna | EED score | 3 | 10 of 100 (10%) | 16.11 ± 3.45 | 17.42 ± 2.15 |
+| codex@0.172.0 | gpt-5.6-luna | Accuracy (%) | 3 | 10 of 100 (10%) | 6.67 ± 3.33 | 6.67 ± 3.33 |
 
-> **Parity setup note.** No parity API key from the organizers was available, so this parity run used the contributor's ChatGPT subscription login for Codex on both sides, and only a 10-task subset with 2 runs per side. With a ChatGPT login Codex accepts only ChatGPT-plan models, so the model is `gpt-5.6-luna` (no dated snapshot ID is selectable with a ChatGPT login). Subset: `phybench-124`, `phybench-133`, `phybench-256`, `phybench-336`, `phybench-497`, `phybench-498`, `phybench-600`, `phybench-636`, `phybench-65`, `phybench-654`. Per-run scores: original [19.89, 19.22], Harbor [14.89, 21.7] (EED score). With a parity API key, the same configs run the full set and more runs: drop `task_names` from the yaml and `--task-ids` from the runner.
+> **Parity setup note.** No parity API key from the organizers was available, so this parity run used the contributor's ChatGPT subscription login for Codex on both sides, and only a 10-task subset with 3 runs per side. With a ChatGPT login Codex accepts only ChatGPT-plan models, so the model is `gpt-5.6-luna` (no dated snapshot ID is selectable with a ChatGPT login). Subset: `phybench-124`, `phybench-133`, `phybench-256`, `phybench-336`, `phybench-497`, `phybench-498`, `phybench-600`, `phybench-636`, `phybench-65`, `phybench-654`. Per-run scores: original [19.89, 19.22, 9.22], Harbor [14.89, 21.7, 15.67] (EED score). With a parity API key, the same configs run the full set and more runs: drop `task_names` from the yaml and `--task-ids` from the runner.
 
 Values are mean ± sample SEM over runs; raw run scores are in `parity_experiment.json`. Oracle: 100/100 tasks at reward 1.0, 0 exceptions (Harbor 0.27.0, Docker; see Notes & Caveats).
 
@@ -122,7 +122,7 @@ Reproduce the original side (in the fork):
 cd harbor_parity
 docker build -f Dockerfile.agent --build-arg CODEX_VERSION=0.172.0 -t phybench-codex:0.172.0 .
 TASKS="phybench-124 phybench-133 phybench-256 phybench-336 phybench-497 phybench-498 phybench-600 phybench-636 phybench-65 phybench-654"
-for r in sub-run1 sub-run2; do
+for r in sub-run1 sub-run2 sub-run3; do
   python3 run_codex_original.py --model gpt-5.6-luna --codex-version 0.172.0 --run-name $r \
     --task-ids $TASKS --workers 5 --codex-auth-json ~/.codex/auth.json
 done
@@ -133,7 +133,7 @@ Reproduce the Harbor side:
 
 ```bash
 cd src/phybench && uv run phybench --output-dir ../../datasets/phybench && cd ../..
-CODEX_AUTH_JSON_PATH=~/.codex/auth.json harbor run -c src/phybench/phybench_parity_codex.yaml   # run twice (2 runs)
+CODEX_AUTH_JSON_PATH=~/.codex/auth.json harbor run -c src/phybench/phybench_parity_codex.yaml   # run three times (3 runs)
 ```
 
 Links: [adapter PR](https://github.com/harbor-index/adapters/pull/44), [dataset PR](https://github.com/laude-institute/harbor-datasets/pull/361), [parity artifacts](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/356).
