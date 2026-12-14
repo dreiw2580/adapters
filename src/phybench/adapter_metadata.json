@@ -1,7 +1,7 @@
 [
   {
     "adapter_name": "phybench",
-    "adapter_builders": ["dreiw2580 (360579977+dreiw2580@users.noreply.github.com)"],
+    "adapter_builders": ["Chuwei Wang (chuweiw@caltech.edu)"],
     "original_benchmark": [
       {
         "split": "fullques_v1",
