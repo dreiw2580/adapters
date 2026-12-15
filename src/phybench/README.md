@@ -114,7 +114,13 @@ PHYBench does not ship an inference harness: the paper queries each model once w
 
 > **Parity setup note.** No parity API key from the organizers was available, so this parity run used the contributor's ChatGPT subscription login for Codex on both sides, and only a 10-task subset with 3 runs per side. With a ChatGPT login Codex accepts only ChatGPT-plan models, so the model is `gpt-5.6-luna` (no dated snapshot ID is selectable with a ChatGPT login). Subset: `phybench-124`, `phybench-133`, `phybench-256`, `phybench-336`, `phybench-497`, `phybench-498`, `phybench-600`, `phybench-636`, `phybench-65`, `phybench-654`. Per-run scores: original [19.89, 19.22, 9.22], Harbor [14.89, 21.7, 15.67] (EED score). With a parity API key, the same configs run the full set and more runs: drop `task_names` from the yaml and `--task-ids` from the runner.
 
-Values are mean ± sample SEM over runs; raw run scores are in `parity_experiment.json`. Oracle: 100/100 tasks at reward 1.0, 0 exceptions (Harbor 0.27.0, Docker; see Notes & Caveats).
+> **Limits of this parity evidence.**
+> - **Small subset.** Only 10 tasks were used, so per-run Accuracy moves in steps of 10 points, and equal Accuracy on both sides says little on its own. The EED score is continuous and is the more informative comparison here.
+> - **One agent, one model.** Only Codex with `gpt-5.6-luna` was tested. The model has no dated snapshot, so a rerun may use a different model version.
+> - **Authentication.** Both sides used the contributor's ChatGPT subscription login, not an organizer parity key.
+> - **Stronger check.** With a parity API key, a full-set run with a dated model and more runs per side would strengthen the result; the configs above need only the changes in the setup note.
+
+Values are mean ± sample SEM over runs; raw run scores are in `parity_experiment.json`. Oracle: 100/100 tasks at reward 1.0, 0 exceptions (Harbor 0.27.0, Docker; how the oracle scores 100 is in the **Oracle** item under [Notes & Caveats](#notes--caveats)).
 
 Reproduce the original side (in the fork):
 
