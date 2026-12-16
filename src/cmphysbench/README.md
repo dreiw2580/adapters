@@ -94,7 +94,7 @@ Flags: `--output-dir`, `--limit N`, `--overwrite`, `--split full|parity` (`parit
 
 ## Comparison with Original Benchmark (Parity)
 
-Upstream's harness (`evaluation.py`) runs a local vLLM model with the system prompt, extracts the first boxed answer, and scores it with SEED. For parity both sides run the same CLI agent. The original side is a fork of the upstream repository ([`dreiw2580/CMPhysBench`, branch `harbor-parity`](https://github.com/dreiw2580/CMPhysBench/tree/harbor-parity)). It builds the prompt as `evaluation.py` does, runs `codex exec` with the same pinned version, model, flags and instruction in a container from the same image, and scores with the fork's own `SEED` package through the same `cmphysbench_answer.py`.
+Upstream's harness (`evaluation.py`) runs a local vLLM model with the system prompt, extracts the first boxed answer, and scores it with SEED. For parity both sides run the same CLI agent. The original side is a fork of the upstream repository ([`dreiw2580/CMPhysBench`, branch `harbor-parity`](https://github.com/dreiw2580/CMPhysBench/tree/harbor-parity), runner commit [`7d83833`](https://github.com/dreiw2580/CMPhysBench/tree/7d83833f0adbb57c8697e24b80557ded7064241f)). It builds the prompt as `evaluation.py` does, runs `codex exec` with the same pinned version, model, flags and instruction in a container from the same image, and scores with the fork's own `SEED` package through the same `cmphysbench_answer.py`.
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
