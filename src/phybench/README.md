@@ -116,6 +116,7 @@ PHYBench does not ship an inference harness: the paper queries each model once w
 
 > **Limits of this parity evidence.**
 > - **Small subset.** Only 10 tasks were used, so per-run Accuracy moves in steps of 10 points, and equal Accuracy on both sides says little on its own. The EED score is continuous and is the more informative comparison here.
+> - **Zeros from LaTeX conversion failures.** Upstream EED returns 0 when it cannot convert an expression to SymPy, and the adapter keeps that score. On the Harbor side, 13 of the 21 zero scores logged this conversion failure (the original-side runner does not save the scorer's log). Example, `phybench-124`: Harbor runs 1 and 3 scored 0 and run 2 scored 100; the run-1 answer becomes the run-2 answer when only `\left` and `\right` are removed, and all three original-side answers also use `\left(...\right)` and scored 0. The logs show that conversion failed, not why, and do not show that these answers were correct; the published scores are unchanged.
 > - **One agent, one model.** Only Codex with `gpt-5.6-luna` was tested. The model has no dated snapshot, so a rerun may use a different model version.
 > - **Authentication.** Both sides used the contributor's ChatGPT subscription login, not an organizer parity key.
 > - **Stronger check.** With a parity API key, a full-set run with a dated model and more runs per side would strengthen the result; the configs above need only the changes in the setup note.
