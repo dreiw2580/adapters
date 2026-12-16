@@ -105,7 +105,7 @@ Flags:
 
 ## Comparison with Original Benchmark (Parity)
 
-PHYBench does not ship an inference harness: the paper queries each model once with a fixed prompt, extracts the boxed answer and scores it with EED. To compare like with like, the original side runs the same CLI agent outside Harbor, in a fork of the upstream repository ([`dreiw2580/phybench`, branch `harbor-parity`](https://github.com/dreiw2580/phybench/tree/harbor-parity)). For each problem it starts a container from the same image, runs `codex exec` with the same pinned version, model, flags and instruction text, reads `/app/answer.txt`, and scores it with the fork's own upstream `EED/EED.py` through the same `phybench_answer.py`.
+PHYBench does not ship an inference harness: the paper queries each model once with a fixed prompt, extracts the boxed answer and scores it with EED. To compare like with like, the original side runs the same CLI agent outside Harbor, in a fork of the upstream repository ([`dreiw2580/phybench`, branch `harbor-parity`](https://github.com/dreiw2580/phybench/tree/harbor-parity), runner commit [`a3c9f0a`](https://github.com/dreiw2580/phybench/tree/a3c9f0ae4501c801ec850544b6ccaeb86b08a41a)). For each problem it starts a container from the same image, runs `codex exec` with the same pinned version, model, flags and instruction text, reads `/app/answer.txt`, and scores it with the fork's own upstream `EED/EED.py` through the same `phybench_answer.py`.
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
