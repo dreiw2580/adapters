@@ -145,6 +145,7 @@ Links: [adapter PR](https://github.com/harbor-index/adapters/pull/45), [dataset 
 - **Scorer exceptions.** An exception inside SEED scores 0, as in upstream `score_one_safe`, on both sides.
 - **Parity infrastructure.** Both sides ran on local Docker on the same machine (no Daytona key was available). Harbor installs codex at run time; the original-side image has the same codex version preinstalled. Agent flags, instruction, image packages and scorer are identical. Authentication on both sides: ChatGPT subscription login (see the parity setup note above).
 - **Scorer behaviour inherited from upstream.** SymPy simplification has a time limit (`timeout_decorator`, Linux only). Physical units are handled with `pint`.
+- **Equations in answers.** For expression answers, upstream SEED preprocessing keeps only the part after the last `=`. Full credit therefore means the expression after the equality matches the reference. It does not check that the left side names the requested quantity: `z = <reference expression>`, or the right side alone, also scores 100. The upstream evaluator is kept unchanged on both sides.
 
 ## Installation / Prerequisites
 
